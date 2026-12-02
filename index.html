@@ -1,848 +1,715 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Howard Farm Holiday Cottages | Self-Catering in Bude, Cornwall</title>
-  <meta name="description" content="Peaceful 4-star self-catering holiday cottages near Bude, Cornwall. Mature gardens, BBQ, free parking & WiFi. Book your countryside escape." />
+  <title>Howard Farm Holiday Cottages | Self-catering near Bude, Cornwall</title>
+  <meta name="description" content="Bright, peaceful 4-star self-catering holiday cottages near Bude, North Cornwall. Mature gardens, free parking and WiFi, beaches close by. Book your Cornish break." />
+  <meta property="og:title" content="Howard Farm Holiday Cottages | Bude, Cornwall" />
+  <meta property="og:description" content="Self-catering holiday cottages in peaceful countryside near Bude, North Cornwall." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Howard Farm Holiday Cottages",
+    "description": "Self-catering holiday cottages in peaceful countryside near Bude, North Cornwall.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Howard Lane",
+      "addressLocality": "Bude",
+      "addressRegion": "Cornwall",
+      "postalCode": "EX23 9TF",
+      "addressCountry": "GB"
+    },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Free parking", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free WiFi", "value": true }
+    ]
+  }
+  </script>
   <style>
     :root {
-      --green-900: #1a3c2e;
-      --green-800: #234d3a;
-      --green-700: #2d5f48;
-      --green-600: #3a7a5c;
-      --cream: #f8f5f0;
-      --sand: #e8e0d5;
-      --gold: #c9a86c;
-      --text: #2c2c2c;
-      --muted: #5a5a5a;
       --white: #ffffff;
-      --shadow: 0 10px 40px rgba(26, 60, 46, 0.12);
-      --radius: 12px;
+      --sky: #eaf5f8;
+      --sky-deep: #d4eaf0;
+      --sea: #0b6b78;
+      --sea-dark: #08515b;
+      --ink: #10303f;
+      --stone: #52666f;
+      --gorse: #f2c230;
+      --line: #dbe7ec;
+      --radius: 14px;
+      --display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --body: 'Figtree', system-ui, sans-serif;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--text);
-      background: var(--cream);
-      line-height: 1.6;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--display);
       font-weight: 600;
-      line-height: 1.25;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; }
+    ul { list-style: none; }
 
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
+    :focus-visible {
+      outline: 3px solid var(--sea);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(248, 245, 240, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(26, 60, 46, 0.08);
-      transition: box-shadow 0.3s;
-    }
-    header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 0;
+    .wrap { width: min(1140px, 100% - 3rem); margin-inline: auto; }
+    .icon {
+      width: 1.25em; height: 1.25em;
+      fill: none; stroke: currentColor;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--green-900);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--green-800);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--green-600); }
-
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.5rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.25s ease;
-      border: none;
+      font-weight: 600; font-size: 1rem;
+      border: 2px solid transparent;
       cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
-    .btn-primary {
-      background: var(--green-800);
-      color: var(--white);
-      box-shadow: 0 4px 14px rgba(35, 77, 58, 0.35);
-    }
-    .btn-primary:hover {
-      background: var(--green-900);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(35, 77, 58, 0.4);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--green-800);
-      border: 2px solid var(--green-700);
-    }
-    .btn-outline:hover {
-      background: var(--green-800);
-      color: var(--white);
-    }
-    .btn-large {
-      padding: 1.05rem 2rem;
-      font-size: 1.05rem;
-    }
+    .btn-primary { background: var(--sea); color: var(--white); }
+    .btn-primary:hover { background: var(--sea-dark); }
+    .btn-ghost { background: var(--white); color: var(--sea); border-color: var(--sea); }
+    .btn-ghost:hover { background: var(--sea); color: var(--white); }
+    .btn-large { padding: 1rem 2rem; font-size: 1.0625rem; }
 
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; gap: 1rem; }
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em;
+    }
+    .brand .icon { width: 1.7rem; height: 1.7rem; color: var(--sea); stroke-width: 2; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; }
+    .nav-links a:not(.btn) { font-weight: 500; font-size: 0.98rem; color: var(--stone); transition: color 0.2s; }
+    .nav-links a:not(.btn):hover { color: var(--sea); }
+    .nav-links .btn { padding: 0.6rem 1.3rem; font-size: 0.95rem; }
+    .menu-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 0.5rem; border-radius: 8px; color: var(--ink);
+    }
+    .menu-toggle .icon { width: 1.6rem; height: 1.6rem; }
+
+    /* Hero */
     .hero {
+      background: var(--sky);
+      padding: 4rem 0 6.5rem;
       position: relative;
-      min-height: 88vh;
-      display: flex;
-      align-items: flex-end;
-      padding: 0 0 5rem;
-      background:
-        linear-gradient(to top, rgba(26, 60, 46, 0.88) 0%, rgba(26, 60, 46, 0.45) 45%, rgba(26, 60, 46, 0.25) 100%),
-        url('images/107098570.jpg') center/cover no-repeat;
-      color: var(--white);
     }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 100px;
-      background: linear-gradient(to top, var(--cream), transparent);
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
-      padding-top: 8rem;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(255,255,255,0.25);
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 3.5rem; align-items: center;
     }
     .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 3.6rem);
-      margin-bottom: 1.1rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+      margin-bottom: 1.25rem;
+      max-width: 14ch;
     }
-    .hero p {
-      font-size: 1.15rem;
-      opacity: 0.95;
-      margin-bottom: 1.75rem;
-      max-width: 520px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-    .hero-meta span {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
+    .hero-lead { font-size: 1.2rem; color: var(--stone); max-width: 34rem; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.25rem; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; font-weight: 500; font-size: 0.98rem; }
+    .hero-facts li { display: flex; align-items: center; gap: 0.5rem; }
+    .hero-facts .icon { color: var(--sea); }
 
-    section { padding: 4.5rem 0; }
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 3rem;
+    .hero-media { position: relative; padding-bottom: 2.5rem; }
+    .hero-main {
+      width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover;
+      border-radius: 28px 28px 28px 120px;
+      box-shadow: 0 24px 60px -24px rgba(16, 48, 63, 0.45);
     }
-    .section-header h2 {
-      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      color: var(--green-900);
-      margin-bottom: 0.75rem;
+    .hero-inset {
+      position: absolute; left: -2rem; bottom: 0;
+      width: 36%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 18px;
+      border: 6px solid var(--white);
+      box-shadow: 0 16px 36px -16px rgba(16, 48, 63, 0.5);
     }
-    .section-header p {
-      color: var(--muted);
-      font-size: 1.08rem;
+    .sun {
+      position: absolute; top: -1.5rem; right: -1rem;
+      width: 7.5rem; height: 7.5rem; border-radius: 50%;
+      background: var(--gorse);
+      display: grid; place-content: center; text-align: center;
+      box-shadow: 0 0 0 8px rgba(242, 194, 48, 0.3);
+      transform: rotate(-8deg);
     }
+    .sun strong { font-family: var(--display); font-size: 2.3rem; line-height: 1; font-weight: 700; }
+    .sun span { font-size: 0.82rem; font-weight: 600; line-height: 1.25; margin-top: 0.2rem; }
 
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 4.5rem; display: block; }
+
+    /* Sections */
+    section { padding: 5.5rem 0; }
+    .section-head { max-width: 40rem; margin-bottom: 3rem; }
+    .section-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 0.9rem; }
+    .section-head p { color: var(--stone); font-size: 1.125rem; }
+
+    /* About */
     .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem; align-items: center;
     }
-    .about-text h2 {
-      font-size: 2.1rem;
-      color: var(--green-900);
-      margin-bottom: 1.1rem;
+    .about-text h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1.25rem; }
+    .about-text p { color: var(--stone); margin-bottom: 1.1rem; max-width: 34rem; }
+    .hosts {
+      margin-top: 2rem; padding-left: 1.25rem;
+      border-left: 4px solid var(--gorse);
+      max-width: 32rem;
     }
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-      font-size: 1.05rem;
-    }
-    .about-text .hosts {
-      margin-top: 1.5rem;
-      padding: 1.15rem 1.4rem;
-      background: var(--white);
-      border-radius: var(--radius);
-      border-left: 4px solid var(--gold);
-      box-shadow: var(--shadow);
-    }
-    .about-text .hosts strong { color: var(--green-800); }
+    .hosts p { color: var(--ink); font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .hosts small { color: var(--stone); font-size: 0.95rem; }
+    .about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .about-photos img { width: 100%; object-fit: cover; border-radius: var(--radius); }
+    .about-photos .wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .about-photos .tall { aspect-ratio: 3 / 4; }
 
-    .about-images {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
+    /* Gallery */
+    .gallery { background: var(--sky); }
+    .gallery .section-head { margin-bottom: 1.75rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .filter {
+      padding: 0.5rem 1.1rem; border-radius: 999px;
+      background: var(--white); border: 1.5px solid var(--sky-deep);
+      font-weight: 500; font-size: 0.95rem; cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
-    .about-images img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
+    .filter:hover { border-color: var(--sea); }
+    .filter[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--white); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    .tile {
+      position: relative; padding: 0; border: 0; background: var(--sky-deep);
+      border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
+      aspect-ratio: 4 / 3;
     }
-    .about-images img:first-child {
-      grid-column: 1 / -1;
-      height: 240px;
-    }
+    .tile[hidden] { display: none; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .tile:hover img { transform: scale(1.04); }
+    .more { text-align: center; margin-top: 2rem; }
 
-    .gallery {
-      background: var(--white);
+    /* Amenities */
+    .amenities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+    .amenity {
+      display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.1rem;
+      padding: 1.5rem 0; border-top: 1px solid var(--line);
     }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
+    .amenity .ico {
+      width: 2.75rem; height: 2.75rem; border-radius: 50%;
+      background: var(--sky); color: var(--sea);
+      display: grid; place-items: center;
     }
-    .gallery-grid img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .gallery-grid img:hover {
-      transform: scale(1.03);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.15);
-    }
-    .gallery-grid img:nth-child(1),
-    .gallery-grid img:nth-child(6) {
-      grid-column: span 2;
-      height: 260px;
-    }
+    .amenity h3 { font-size: 1.15rem; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+    .amenity p { color: var(--stone); font-size: 1rem; }
 
-    .amenities-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.35rem;
-    }
-    .amenity-card {
-      background: var(--white);
-      padding: 1.5rem 1.35rem;
-      border-radius: var(--radius);
-      transition: transform 0.25s, box-shadow 0.25s;
-      border: 1px solid rgba(26,60,46,0.06);
-    }
-    .amenity-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .amenity-icon {
-      width: 44px;
-      height: 44px;
-      background: var(--green-800);
-      color: white;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      font-size: 1.25rem;
-    }
-    .amenity-card h3 {
-      font-size: 1.1rem;
-      color: var(--green-900);
-      margin-bottom: 0.35rem;
-    }
-    .amenity-card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
+    /* Location */
+    .location { background: var(--white); padding-top: 1rem; }
     .location-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 2.75rem;
-      align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4rem; align-items: start;
     }
-    .location-list {
-      list-style: none;
-      margin-top: 1.25rem;
+    .distances li {
+      display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
+      padding: 1rem 0; border-top: 1px solid var(--line);
     }
-    .location-list li {
-      display: flex;
-      gap: 1rem;
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--sand);
+    .distances li:last-child { border-bottom: 1px solid var(--line); }
+    .distances .km { font-family: var(--display); font-weight: 600; color: var(--sea); font-size: 1.1rem; }
+    .distances span span { display: block; color: var(--stone); font-size: 0.98rem; }
+    .find-us {
+      background: var(--sky); border-radius: 20px; padding: 2.25rem;
+      position: sticky; top: 6rem;
     }
-    .location-list li:last-child { border-bottom: none; }
-    .location-list .dist {
-      font-weight: 600;
-      color: var(--green-700);
-      min-width: 4.2rem;
-    }
-    .map-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .map-card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-    }
-    .map-card .map-info {
-      padding: 1.25rem 1.4rem;
-    }
-    .map-card .map-info h3 {
-      font-size: 1.1rem;
-      color: var(--green-900);
-      margin-bottom: 0.3rem;
-    }
-    .map-card .map-info p {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
+    .find-us .icon { width: 2rem; height: 2rem; color: var(--sea); margin-bottom: 1rem; }
+    .find-us h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+    .find-us address { font-style: normal; color: var(--stone); margin-bottom: 1.5rem; }
 
-    /* Booking embed section */
-    .booking-section {
-      background: var(--white);
-      padding: 4.5rem 0 5rem;
+    /* Booking */
+    .book { padding-top: 1rem; }
+    .book-panel {
+      background: var(--sea); color: var(--white);
+      border-radius: 28px; padding: 4rem 3rem;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 3rem; align-items: center;
+      position: relative; overflow: hidden;
     }
-    .booking-card {
-      background: var(--cream);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(26, 60, 46, 0.08);
-    }
-    .booking-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.4rem;
-      background: var(--green-900);
-      color: white;
-    }
-    .booking-toolbar strong { font-size: 1rem; }
-    .booking-toolbar a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--gold);
-      color: var(--green-900);
-      font-weight: 600;
-      padding: 0.6rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-    }
-    .booking-toolbar a:hover { background: #d4b57a; }
+    .book-panel h2 { color: var(--white); font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1rem; }
+    .book-panel p { color: rgba(255,255,255,0.88); font-size: 1.125rem; max-width: 32rem; }
+    .book-side { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .btn-gorse { background: var(--gorse); color: var(--ink); }
+    .btn-gorse:hover { background: #f7d058; }
+    .book-note { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
 
-    .iframe-wrap {
-      position: relative;
-      width: 100%;
-      height: 780px;
-      background: #eaeaea;
-    }
-    .iframe-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .booking-fallback {
-      display: none;
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      background: var(--cream);
-    }
-    .booking-fallback h3 {
-      color: var(--green-900);
-      margin-bottom: 0.75rem;
-      font-size: 1.4rem;
-    }
-    .booking-fallback p {
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    footer {
-      background: var(--green-900);
-      color: rgba(255,255,255,0.85);
-      padding: 3.25rem 0 1.75rem;
-    }
+    /* Footer */
+    footer { background: var(--sky); padding: 3.5rem 0 2rem; }
     .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2.25rem;
-      margin-bottom: 2.25rem;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.5rem;
     }
-    .footer-brand .logo { color: white; margin-bottom: 0.9rem; }
-    .footer-brand p {
-      font-size: 0.95rem;
-      opacity: 0.8;
-      max-width: 280px;
-    }
-    .footer-col h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.9rem;
-      color: var(--gold);
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 0.45rem; }
-    .footer-col a:hover { color: white; }
+    .footer-grid p { color: var(--stone); max-width: 20rem; margin-top: 0.9rem; font-size: 1rem; }
+    .footer-grid h4 { font-family: var(--display); font-size: 1rem; margin-bottom: 0.8rem; }
+    .footer-grid li { margin-bottom: 0.45rem; color: var(--stone); font-size: 1rem; }
+    .footer-grid a:hover { color: var(--sea); }
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 1.35rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.9rem;
-      opacity: 0.7;
+      border-top: 1px solid var(--sky-deep); padding-top: 1.5rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+      color: var(--stone); font-size: 0.92rem;
     }
 
+    /* Lightbox */
     .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 30, 40, 0.94);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 1.5rem;
     }
-    .lightbox.active { display: flex; }
-    .lightbox img {
-      max-height: 90vh;
-      max-width: 95vw;
-      border-radius: 8px;
+    .lightbox.open { display: flex; }
+    .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 100%; }
+    .lightbox img { max-height: 78vh; max-width: min(92vw, 1100px); width: auto; border-radius: 10px; }
+    .lightbox figcaption { color: #fff; font-size: 1rem; text-align: center; }
+    .lb-btn {
+      position: absolute; background: rgba(255,255,255,0.14); border: 0; cursor: pointer;
+      width: 3rem; height: 3rem; border-radius: 50%; color: #fff;
+      display: grid; place-items: center;
+      transition: background-color 0.2s;
     }
-    .lightbox-close {
-      position: absolute;
-      top: 1.25rem;
-      right: 1.5rem;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 2rem;
-      cursor: pointer;
-      line-height: 1;
+    .lb-btn:hover { background: rgba(255,255,255,0.28); }
+    .lb-btn .icon { width: 1.5rem; height: 1.5rem; }
+    .lb-close { top: 1.25rem; right: 1.25rem; }
+    .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-    }
-    .menu-toggle span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--green-900);
-      margin: 5px 0;
-    }
-
-    @media (max-width: 900px) {
-      .about-grid,
-      .location-grid,
-      .footer-grid,
-      .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .gallery-grid img:nth-child(1),
-      .gallery-grid img:nth-child(6) {
-        grid-column: span 1;
-        height: 180px;
-      }
+    @media (max-width: 960px) {
+      section { padding: 4rem 0; }
+      .hero { padding: 2.5rem 0 5rem; }
+      .hero-grid, .about-grid, .location-grid, .book-panel { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero h1 { max-width: none; }
+      .hero-media { margin-left: 1.5rem; }
+      .sun { right: 0.5rem; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .amenities { grid-template-columns: 1fr; }
+      .find-us { position: static; }
+      .book-panel { padding: 3rem 2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .menu-toggle { display: block; }
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: var(--cream);
-        flex-direction: column;
-        padding: 1.35rem;
-        gap: 1.1rem;
-        border-bottom: 1px solid var(--sand);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--white); padding: 0.75rem 1.5rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 30px -20px rgba(16,48,63,0.4);
       }
       .nav-links.open { display: flex; }
-      .menu-toggle { display: block; }
-      .hero { min-height: 80vh; }
-      .iframe-wrap { height: 680px; }
+      .nav-links a:not(.btn) { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+      .nav-links .btn { margin-top: 1rem; }
     }
 
     @media (max-width: 600px) {
-      .about-grid,
-      .location-grid,
-      .footer-grid,
-      .about-images,
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-      .about-images img:first-child { height: 200px; }
-      .gallery-grid img { height: 200px; }
-      .hero-actions { flex-direction: column; }
-      .btn-large { width: 100%; }
-      .booking-toolbar { flex-direction: column; text-align: center; }
-      .iframe-wrap { height: 620px; }
+      .wrap { width: min(1140px, 100% - 2rem); }
+      .hero-actions .btn { width: 100%; }
+      .hero-media { margin-left: 0; }
+      .hero-inset { left: -0.5rem; width: 42%; }
+      .hero-main { border-radius: 22px 22px 22px 80px; }
+      .sun { width: 6rem; height: 6rem; top: -1rem; }
+      .sun strong { font-size: 1.9rem; }
+      .sun span { font-size: 0.72rem; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .distances li { grid-template-columns: 4.5rem 1fr; }
+      .book-panel { padding: 2.5rem 1.5rem; border-radius: 22px; }
+      .book-side .btn { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .lb-prev { left: 0.5rem; } .lb-next { right: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header id="header">
-    <div class="container nav">
-      <a href="#" class="logo">Howard Farm Cottages</a>
-      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-        <span></span><span></span><span></span>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="11" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.6 1.2 2.3 2.6 2.3 1 0 1.8-.4 2.9-.4s1.9.4 2.9.4c1.4 0 2.6-.7 2.6-2.3C17.5 15 15 12 12 12z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></symbol>
+      <symbol id="i-drops" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#top" class="brand">
+        <svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>
+        Howard Farm Cottages
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#gallery">Photos</a></li>
-        <li><a href="#amenities">Amenities</a></li>
-        <li><a href="#location">Location</a></li>
-        <li><a href="#book" class="btn btn-primary">Book Now</a></li>
-      </ul>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#cottages">Photos</a>
+        <a href="#amenities">What’s included</a>
+        <a href="#location">Around Bude</a>
+        <a href="#book" class="btn btn-primary">Book now</a>
+      </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="hero-badge">★ 9.1 · Wonderful · 70+ reviews</div>
-      <h1>Peaceful countryside cottages near Bude</h1>
-      <p>4-star self-catering holiday homes set in mature gardens with panoramic views over rolling Cornish countryside. Your perfect base for beaches, walks and exploring North Cornwall.</p>
-      <div class="hero-actions">
-        <a href="#book" class="btn btn-primary btn-large">Check Availability &amp; Book</a>
-        <a href="#gallery" class="btn btn-outline btn-large" style="border-color: rgba(255,255,255,0.55); color: white;">View Photos</a>
-      </div>
-      <div class="hero-meta">
-        <span>📍 Howard Lane, Bude EX23 9TF</span>
-        <span>🚗 Free private parking</span>
-        <span>📶 Free WiFi</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-text">
-        <h2>Welcome to Howard Farm</h2>
-        <p>Howard Farm Holiday Cottages is a collection of comfortable 4-star self-catering bungalows nestled in peaceful surroundings just outside Bude. Guests particularly praise the mature garden, the hosts and the convenient location.</p>
-        <p>Each cottage has a fully equipped kitchen, private bathroom, lounge with flat-screen TV, and outdoor seating. Whether you’re here for the beaches, coastal walks, family time or simply to unwind, you’ll find a warm welcome and a true home from home.</p>
-        <div class="hosts">
-          <strong>Hosted by Marilyn &amp; John</strong><br />
-          <span style="color: var(--muted); font-size: 0.95rem;">“Ideally placed in beautiful peaceful surroundings with spectacular views over rolling countryside.” · Host score 9.7</span>
-        </div>
-      </div>
-      <div class="about-images">
-        <img src="images/107125260.jpg" alt="Exterior of Howard Farm Cottages" />
-        <img src="images/152346364.jpg" alt="Garden and outdoor seating" />
-        <img src="images/865448604.jpg" alt="Howard Farm Cottages entrance sign" />
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2>Inside the cottages</h2>
-        <p>Bright, comfortable spaces with everything you need for a relaxed self-catering stay.</p>
-      </div>
-      <div class="gallery-grid">
-        <img src="images/444636651.jpg" alt="Living room with sofas and TV" onclick="openLightbox(this)" />
-        <img src="images/444636880.jpg" alt="Living room with leather sofas and garden doors" onclick="openLightbox(this)" />
-        <img src="images/444636745.jpg" alt="Open plan living and dining area" onclick="openLightbox(this)" />
-        <img src="images/444636898.jpg" alt="Fully equipped kitchen" onclick="openLightbox(this)" />
-        <img src="images/638293010.jpg" alt="Kitchen with dining table" onclick="openLightbox(this)" />
-        <img src="images/444633960.jpg" alt="Twin bedroom with bird bedding" onclick="openLightbox(this)" />
-        <img src="images/444636895.jpg" alt="Bedroom with iron bed frames" onclick="openLightbox(this)" />
-        <img src="images/638292320.jpg" alt="Double bedroom with hare artwork" onclick="openLightbox(this)" />
-        <img src="images/444636924.jpg" alt="Double bedroom with garden view" onclick="openLightbox(this)" />
-        <img src="images/444636934.jpg" alt="Bedroom with single bed option" onclick="openLightbox(this)" />
-        <img src="images/444636823.jpg" alt="Modern bathroom with shower" onclick="openLightbox(this)" />
-        <img src="images/812055800.jpg" alt="Bathroom with walk-in shower" onclick="openLightbox(this)" />
-      </div>
-    </div>
-  </section>
-
-  <section id="amenities">
-    <div class="container">
-      <div class="section-header">
-        <h2>Everything you need</h2>
-        <p>Comfortable, well-equipped cottages designed for a proper break — cook, relax and enjoy the outdoors.</p>
-      </div>
-      <div class="amenities-grid">
-        <div class="amenity-card">
-          <div class="amenity-icon">🍳</div>
-          <h3>Fully equipped kitchen</h3>
-          <p>Oven, hob, microwave, fridge, kettle, toaster, washing machine and all the essentials for self-catering.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">🌳</div>
-          <h3>Garden &amp; terrace</h3>
-          <p>Mature gardens, outdoor seating, patio and terrace with space to sit and enjoy the countryside views.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">🔥</div>
-          <h3>Barbecue facilities</h3>
-          <p>Outdoor dining and BBQ available so you can cook and eat under the open sky.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">🅿️</div>
-          <h3>Free private parking</h3>
-          <p>On-site parking right by the cottages — no hunting for spaces or extra fees.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">📶</div>
-          <h3>Free WiFi</h3>
-          <p>Stay connected when you want to, or switch off completely — the choice is yours.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">📺</div>
-          <h3>Lounge &amp; TV</h3>
-          <p>Comfortable seating areas with flat-screen TVs in every cottage.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">🚿</div>
-          <h3>Private bathrooms</h3>
-          <p>Each unit has its own bathroom with shower. Selected rooms offer a bath or walk-in shower.</p>
-        </div>
-        <div class="amenity-card">
-          <div class="amenity-icon">🐕</div>
-          <h3>Pet-friendly options</h3>
-          <p>Well-behaved dogs are welcome at selected cottages (please check when booking).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="location">
-    <div class="container">
-      <div class="section-header">
-        <h2>Explore North Cornwall</h2>
-        <p>A quiet rural setting with easy access to beaches, coastal paths and classic Cornish attractions.</p>
-      </div>
-      <div class="location-grid">
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-grid">
         <div>
-          <p style="color: var(--muted); font-size: 1.05rem; margin-bottom: 0.5rem;">Howard Farm sits on Howard Lane, a short drive from the centre of Bude and the sandy beaches that make this stretch of coast so popular. You’re also well placed for day trips to Tintagel, Launceston and the wider North Cornwall coast.</p>
-          <ul class="location-list">
-            <li>
-              <span class="dist">~2 km</span>
-              <span><strong>Bude centre</strong> — shops, restaurants, Bude Sea Pool &amp; canal</span>
-            </li>
-            <li>
-              <span class="dist">~2 km</span>
-              <span><strong>Sandymouth Beach</strong> — beautiful National Trust beach and walks</span>
-            </li>
-            <li>
-              <span class="dist">~3.5 km</span>
-              <span><strong>Bude Castle</strong> &amp; heritage centre</span>
-            </li>
-            <li>
-              <span class="dist">~28 km</span>
-              <span><strong>Launceston Castle</strong></span>
-            </li>
-            <li>
-              <span class="dist">~31 km</span>
-              <span><strong>Tintagel Castle</strong> — legendary King Arthur site</span>
-            </li>
-            <li>
-              <span class="dist">~62 km</span>
-              <span><strong>Newquay Cornwall Airport</strong></span>
-            </li>
+          <h1>Self-catering cottages near Bude, North Cornwall</h1>
+          <p class="hero-lead">Comfortable 4-star holiday homes in mature gardens with views over rolling Cornish countryside. A quiet base for beaches, coast path walks and exploring the north coast.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary btn-large">Check availability</a>
+            <a href="#cottages" class="btn btn-ghost btn-large">See inside the cottages</a>
+          </div>
+          <ul class="hero-facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Free private parking</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Free WiFi</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>2 km from Bude centre</li>
           </ul>
         </div>
-        <div class="map-card">
-          <img src="images/107098570.jpg" alt="Aerial view of Howard Farm Cottages and surrounding countryside" />
-          <div class="map-info">
-            <h3>Howard Farm Holiday Cottages</h3>
-            <p>Howard Farm Cottage, Howard Lane<br />Bude, Cornwall EX23 9TF</p>
+        <div class="hero-media">
+          <img class="hero-main" src="images/107125260.jpg" width="1024" height="765" alt="Howard Farm Cottages in summer sunshine, with white-painted walls and stone detailing" />
+          <img class="hero-inset" src="images/444636651.jpg" width="1024" height="768" alt="Living area with grey sofa, TV and dining table" />
+          <div class="sun" role="img" aria-label="Rated 9.1, Wonderful, from over 70 guest reviews">
+            <strong>9.1</strong>
+            <span>Wonderful<br />70+ reviews</span>
           </div>
         </div>
       </div>
+      <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0 40c120 24 240 24 360 8s240-40 360-40 240 24 360 40 240 16 360-8v32H0z"/></svg>
     </div>
-  </section>
 
-  <!-- BOOKING EMBED SECTION -->
-  <section id="book" class="booking-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Check availability &amp; book</h2>
-        <p>Live calendar and secure booking powered by Booking.com. Select your dates below to reserve your cottage.</p>
-      </div>
-
-      <div class="booking-card">
-        <div class="booking-toolbar">
-          <strong>Howard Farm Holiday Cottages · Bude, Cornwall</strong>
-          <a href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">
-            Open full page on Booking.com →
-          </a>
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <h2>A warm welcome in the Cornish countryside</h2>
+          <p>Howard Farm Holiday Cottages is a collection of comfortable 4-star self-catering bungalows in peaceful surroundings just outside Bude. Guests often mention the mature garden, the friendly hosts and the easy location.</p>
+          <p>Each cottage has a fully equipped kitchen, a private bathroom, a lounge with flat-screen TV and outdoor seating. Come for the beaches, the coastal walks or just to switch off for a few days.</p>
+          <div class="hosts">
+            <p>Hosted by Marilyn and John</p>
+            <small>Host score 9.7. Guests describe “beautiful peaceful surroundings with spectacular views over rolling countryside.”</small>
+          </div>
         </div>
-
-        <div class="iframe-wrap" id="iframe-container">
-          <iframe
-            id="booking-iframe"
-            src="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html"
-            title="Book Howard Farm Holiday Cottages on Booking.com"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allow="payment"
-          ></iframe>
-        </div>
-
-        <div class="booking-fallback" id="booking-fallback">
-          <h3>Book securely on Booking.com</h3>
-          <p>Your browser is blocking the embedded calendar. Click the button below to check live availability and complete your booking.</p>
-          <a href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener" class="btn btn-primary btn-large">
-            Check availability &amp; book →
-          </a>
+        <div class="about-photos">
+          <img class="wide" src="images/107098570.jpg" width="1024" height="576" loading="lazy" alt="The row of cottages set in open Cornish countryside under a blue sky" />
+          <img class="tall" src="images/152346364.jpg" width="576" height="768" loading="lazy" alt="Garden lawn with a picnic bench and red roses" />
+          <img class="tall" src="images/865448604.jpg" width="576" height="768" loading="lazy" alt="Stone entrance wall with the Howard Farm Cottages sign" />
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="cottages" class="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Take a look around</h2>
+          <p>Light, comfortable rooms with everything you need for a relaxed stay. Select a photo to see it larger.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter photos">
+          <button class="filter" data-filter="all" aria-pressed="true">Highlights</button>
+          <button class="filter" data-filter="living" aria-pressed="false">Living areas</button>
+          <button class="filter" data-filter="kitchen" aria-pressed="false">Kitchens</button>
+          <button class="filter" data-filter="bedroom" aria-pressed="false">Bedrooms</button>
+          <button class="filter" data-filter="bathroom" aria-pressed="false">Bathrooms</button>
+          <button class="filter" data-filter="outside" aria-pressed="false">Outside</button>
+        </div>
+        <div class="grid" id="grid">
+          <button class="tile" data-cat="outside"><img src="images/107125260.jpg" width="1024" height="765" loading="lazy" alt="Cottage exterior in sunshine" /></button>
+          <button class="tile" data-cat="living"><img src="images/444636651.jpg" width="1024" height="768" loading="lazy" alt="Living area with grey sofa, TV and dining table" /></button>
+          <button class="tile" data-cat="kitchen"><img src="images/444636898.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with sage-green units and washing machine" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636924.jpg" width="1024" height="768" loading="lazy" alt="Double bedroom with white wooden bed and garden view" /></button>
+          <button class="tile" data-cat="living"><img src="images/444636880.jpg" width="1024" height="768" loading="lazy" alt="Lounge with leather sofas, TV and garden doors" /></button>
+          <button class="tile" data-cat="bathroom"><img src="images/444636823.jpg" width="1024" height="768" loading="lazy" alt="Shower room with heated towel rail" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636689.jpg" width="1024" height="768" loading="lazy" alt="Double bedroom with dark wood bed" /></button>
+          <button class="tile" data-cat="outside"><img src="images/152346364.jpg" width="576" height="768" loading="lazy" alt="Garden lawn with a picnic bench and red roses" /></button>
+
+          <button class="tile" data-cat="living"><img src="images/444636745.jpg" width="1024" height="768" loading="lazy" alt="Open-plan lounge and dining area with countryside views" /></button>
+          <button class="tile" data-cat="living"><img src="images/444636872.jpg" width="1024" height="768" loading="lazy" alt="Dining table and lounge with tartan curtains" /></button>
+          <button class="tile" data-cat="living"><img src="images/444636778.jpg" width="1024" height="768" loading="lazy" alt="Dining area and leather sofas opening to the garden" /></button>
+          <button class="tile" data-cat="kitchen"><img src="images/444636645.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with gas hob, fridge and arched doorway" /></button>
+          <button class="tile" data-cat="kitchen"><img src="images/444636752.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with wooden worktops and back door" /></button>
+          <button class="tile" data-cat="kitchen"><img src="images/638293010.jpg" width="576" height="768" loading="lazy" alt="Kitchen and dining space with washing machine" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444633960.jpg" width="1024" height="768" loading="lazy" alt="Twin bedroom with mustard curtains and donkey artwork" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636779.jpg" width="1024" height="768" loading="lazy" alt="Twin beds with patterned bedding" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636704.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with cream metal bed frames" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636895.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with metal-framed beds and floral bedding" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636905.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with blue-striped bedding" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/444636934.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with seaside artwork and a lighthouse lamp" /></button>
+          <button class="tile" data-cat="bedroom"><img src="images/638292320.jpg" width="576" height="768" loading="lazy" alt="Double bedroom with hare artwork" /></button>
+          <button class="tile" data-cat="bathroom"><img src="images/444636729.jpg" width="1024" height="768" loading="lazy" alt="Shower room with corner shower cubicle" /></button>
+          <button class="tile" data-cat="bathroom"><img src="images/812055800.jpg" width="576" height="768" loading="lazy" alt="Bathroom with walk-in shower" /></button>
+          <button class="tile" data-cat="outside"><img src="images/107098570.jpg" width="1024" height="576" loading="lazy" alt="The cottages set in open Cornish countryside" /></button>
+          <button class="tile" data-cat="outside"><img src="images/865448604.jpg" width="576" height="768" loading="lazy" alt="Entrance sign for Howard Farm Cottages" /></button>
+        </div>
+        <div class="more">
+          <button class="btn btn-ghost" id="showAll">Show all 25 photos</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="amenities">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Everything you need for a self&#8209;catering break</h2>
+          <p>Cook, relax and make the most of the outdoors. Everything below is part of your stay.</p>
+        </div>
+        <div class="amenities">
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-utensils"/></svg></div>
+            <div><h3>Fully equipped kitchen</h3><p>Oven, hob, microwave, fridge, kettle, toaster and washing machine.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+            <div><h3>Garden and terrace</h3><p>Mature gardens, a patio and outdoor seating with countryside views.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></div>
+            <div><h3>Barbecue</h3><p>Cook and eat outside on long summer evenings.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></div>
+            <div><h3>Free private parking</h3><p>Parking right by the cottages, with no extra fees.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></div>
+            <div><h3>Free WiFi</h3><p>Stay connected when you want to, or switch off completely.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg></div>
+            <div><h3>Lounge and TV</h3><p>Comfortable seating and a flat-screen TV in every cottage.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-drops"/></svg></div>
+            <div><h3>Private bathrooms</h3><p>Each cottage has its own bathroom with shower. Some have a bath or walk-in shower.</p></div>
+          </div>
+          <div class="amenity">
+            <div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg></div>
+            <div><h3>Dogs welcome at selected cottages</h3><p>Well-behaved dogs can stay in some cottages. Check when you book.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="location">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Beaches, castles and coast path on your doorstep</h2>
+          <p>Howard Farm is on Howard Lane, a short drive from Bude and its sandy beaches. It is also a good base for day trips to Tintagel and Launceston.</p>
+        </div>
+        <div class="location-grid">
+          <ul class="distances">
+            <li><span class="km">2 km</span><span><strong>Bude centre</strong><span>Shops, restaurants, Bude Sea Pool and the canal</span></span></li>
+            <li><span class="km">2 km</span><span><strong>Sandymouth Beach</strong><span>National Trust beach with clifftop walks</span></span></li>
+            <li><span class="km">3.5 km</span><span><strong>Bude Castle</strong><span>Heritage centre and gardens</span></span></li>
+            <li><span class="km">28 km</span><span><strong>Launceston Castle</strong></span></li>
+            <li><span class="km">31 km</span><span><strong>Tintagel Castle</strong><span>The legendary King Arthur site</span></span></li>
+            <li><span class="km">62 km</span><span><strong>Newquay Cornwall Airport</strong></span></li>
+          </ul>
+          <aside class="find-us">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <h3>Find us</h3>
+            <address>Howard Farm Cottage<br />Howard Lane<br />Bude, Cornwall EX23 9TF</address>
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Howard+Farm+Cottages+Howard+Lane+Bude+EX23+9TF" target="_blank" rel="noopener">Get directions</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="book">
+      <div class="wrap">
+        <div class="book-panel">
+          <div>
+            <h2>Ready for a Cornish break?</h2>
+            <p>Pick your dates, choose your cottage and book securely through Booking.com, where you can see live availability and prices.</p>
+          </div>
+          <div class="book-side">
+            <a class="btn btn-gorse btn-large" href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">Check availability on Booking.com</a>
+            <span class="book-note">Opens in a new tab</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#" class="logo" style="color:white;">Howard Farm Cottages</a>
-          <p>Self-catering holiday cottages in the peaceful countryside near Bude, North Cornwall.</p>
+        <div>
+          <a href="#top" class="brand"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Howard Farm Cottages</a>
+          <p>Self-catering holiday cottages in peaceful countryside near Bude, North Cornwall.</p>
         </div>
-        <div class="footer-col">
+        <div>
           <h4>Explore</h4>
           <ul>
             <li><a href="#about">About the cottages</a></li>
-            <li><a href="#gallery">Photo gallery</a></li>
-            <li><a href="#amenities">Amenities</a></li>
-            <li><a href="#location">Location &amp; attractions</a></li>
+            <li><a href="#cottages">Photos</a></li>
+            <li><a href="#amenities">What’s included</a></li>
+            <li><a href="#location">Around Bude</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Book</h4>
+        <div>
+          <h4>Book and visit</h4>
           <ul>
             <li><a href="#book">Check availability</a></li>
             <li><a href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">Booking.com</a></li>
-            <li>Howard Lane, Bude · EX23 9TF</li>
+            <li>Howard Lane, Bude EX23 9TF</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Howard Farm Holiday Cottages</span>
-        <span>Hosted by Marilyn &amp; John</span>
+        <span>&copy; <span id="year">2026</span> Howard Farm Holiday Cottages</span>
+        <span>Hosted by Marilyn and John</span>
       </div>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightbox-img" src="" alt="Enlarged photo" />
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <figure>
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
   </div>
 
   <script>
-    window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.querySelector('.nav-links').classList.remove('open');
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var links = document.getElementById('navLinks');
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       });
-    });
-
-    function openLightbox(img) {
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox').classList.add('active');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('active');
-    }
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-
-    // Booking iframe fallback detection
-    setTimeout(() => {
-      const iframe = document.getElementById('booking-iframe');
-      const fallback = document.getElementById('booking-fallback');
-      const container = document.getElementById('iframe-container');
-      try {
-        const doc = iframe.contentDocument || iframe.contentWindow.document;
-        if (!doc || !doc.body || doc.body.innerHTML.trim() === '') {
-          container.style.display = 'none';
-          fallback.style.display = 'block';
+      links.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
         }
-      } catch (e) {
-        // Cross-origin is expected — leave iframe visible, toolbar button still works
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* Gallery filtering */
+      var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+      var filters = document.querySelectorAll('.filter');
+      var showAllBtn = document.getElementById('showAll');
+      var HIGHLIGHTS = 8;
+      var current = 'all';
+      var expanded = false;
+
+      function apply() {
+        var shown = 0;
+        tiles.forEach(function (t) {
+          var match = current === 'all' || t.dataset.cat === current;
+          var visible = match && (current !== 'all' || expanded || shown < HIGHLIGHTS);
+          t.hidden = !visible;
+          if (visible) shown++;
+        });
+        showAllBtn.parentNode.hidden = !(current === 'all' && !expanded);
       }
-    }, 2500);
+      filters.forEach(function (f) {
+        f.addEventListener('click', function () {
+          current = f.dataset.filter;
+          filters.forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
+          apply();
+        });
+      });
+      showAllBtn.addEventListener('click', function () { expanded = true; apply(); });
+      apply();
+
+      /* Lightbox */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      var list = [];
+      var idx = 0;
+      var lastFocus = null;
+
+      function show(i) {
+        idx = (i + list.length) % list.length;
+        var img = list[idx].querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.alt;
+      }
+      function openLb(tile) {
+        list = tiles.filter(function (t) { return !t.hidden; });
+        lastFocus = document.activeElement;
+        show(list.indexOf(tile));
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('lbClose').focus();
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+      tiles.forEach(function (t) { t.addEventListener('click', function () { openLb(t); }); });
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+    })();
   </script>
 </body>
 </html>
