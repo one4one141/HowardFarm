@@ -32,335 +32,7 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --white: #ffffff;
-      --sky: #eaf5f8;
-      --sky-deep: #d4eaf0;
-      --sea: #0b6b78;
-      --sea-dark: #08515b;
-      --ink: #10303f;
-      --stone: #52666f;
-      --gorse: #f2c230;
-      --line: #dbe7ec;
-      --radius: 14px;
-      --display: 'Bricolage Grotesque', system-ui, sans-serif;
-      --body: 'Figtree', system-ui, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-    body {
-      font-family: var(--body);
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--ink);
-      background: var(--white);
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 {
-      font-family: var(--display);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; height: auto; }
-    button { font: inherit; color: inherit; }
-    ul { list-style: none; }
-
-    :focus-visible {
-      outline: 3px solid var(--sea);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .wrap { width: min(1140px, 100% - 3rem); margin-inline: auto; }
-    .icon {
-      width: 1.25em; height: 1.25em;
-      fill: none; stroke: currentColor;
-      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.85rem 1.6rem;
-      border-radius: 999px;
-      font-weight: 600; font-size: 1rem;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .btn-primary { background: var(--sea); color: var(--white); }
-    .btn-primary:hover { background: var(--sea-dark); }
-    .btn-ghost { background: var(--white); color: var(--sea); border-color: var(--sea); }
-    .btn-ghost:hover { background: var(--sea); color: var(--white); }
-    .btn-large { padding: 1rem 2rem; font-size: 1.0625rem; }
-
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; gap: 1rem; }
-    .brand {
-      display: flex; align-items: center; gap: 0.6rem;
-      font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em;
-    }
-    .brand .icon { width: 1.7rem; height: 1.7rem; color: var(--sea); stroke-width: 2; }
-    .nav-links { display: flex; align-items: center; gap: 1.75rem; }
-    .nav-links a:not(.btn) { font-weight: 500; font-size: 0.98rem; color: var(--stone); transition: color 0.2s; }
-    .nav-links a:not(.btn):hover { color: var(--sea); }
-    .nav-links .btn { padding: 0.6rem 1.3rem; font-size: 0.95rem; }
-    .menu-toggle {
-      display: none; background: none; border: none; cursor: pointer;
-      padding: 0.5rem; border-radius: 8px; color: var(--ink);
-    }
-    .menu-toggle .icon { width: 1.6rem; height: 1.6rem; }
-
-    /* Hero */
-    .hero {
-      background: var(--sky);
-      padding: 4rem 0 6.5rem;
-      position: relative;
-    }
-    .hero-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 3.5rem; align-items: center;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
-      margin-bottom: 1.25rem;
-      max-width: 14ch;
-    }
-    .hero-lead { font-size: 1.2rem; color: var(--stone); max-width: 34rem; margin-bottom: 2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.25rem; }
-    .hero-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; font-weight: 500; font-size: 0.98rem; }
-    .hero-facts li { display: flex; align-items: center; gap: 0.5rem; }
-    .hero-facts .icon { color: var(--sea); }
-
-    .hero-media { position: relative; padding-bottom: 2.5rem; }
-    .hero-main {
-      width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover;
-      border-radius: 28px 28px 28px 120px;
-      box-shadow: 0 24px 60px -24px rgba(16, 48, 63, 0.45);
-    }
-    .hero-inset {
-      position: absolute; left: -2rem; bottom: 0;
-      width: 36%; aspect-ratio: 4 / 3; object-fit: cover;
-      border-radius: 18px;
-      border: 6px solid var(--white);
-      box-shadow: 0 16px 36px -16px rgba(16, 48, 63, 0.5);
-    }
-    .sun {
-      position: absolute; top: -1.5rem; right: -1rem;
-      width: 7.5rem; height: 7.5rem; border-radius: 50%;
-      background: var(--gorse);
-      display: grid; place-content: center; text-align: center;
-      box-shadow: 0 0 0 8px rgba(242, 194, 48, 0.3);
-      transform: rotate(-8deg);
-    }
-    .sun strong { font-family: var(--display); font-size: 2.3rem; line-height: 1; font-weight: 700; }
-    .sun span { font-size: 0.82rem; font-weight: 600; line-height: 1.25; margin-top: 0.2rem; }
-
-    .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 4.5rem; display: block; }
-
-    /* Sections */
-    section { padding: 5.5rem 0; }
-    .section-head { max-width: 40rem; margin-bottom: 3rem; }
-    .section-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 0.9rem; }
-    .section-head p { color: var(--stone); font-size: 1.125rem; }
-
-    /* About */
-    .about-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 4rem; align-items: center;
-    }
-    .about-text h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1.25rem; }
-    .about-text p { color: var(--stone); margin-bottom: 1.1rem; max-width: 34rem; }
-    .hosts {
-      margin-top: 2rem; padding-left: 1.25rem;
-      border-left: 4px solid var(--gorse);
-      max-width: 32rem;
-    }
-    .hosts p { color: var(--ink); font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .hosts small { color: var(--stone); font-size: 0.95rem; }
-    .about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    .about-photos img { width: 100%; object-fit: cover; border-radius: var(--radius); }
-    .about-photos .wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-    .about-photos .tall { aspect-ratio: 3 / 4; }
-
-    /* Gallery */
-    .gallery { background: var(--sky); }
-    .gallery .section-head { margin-bottom: 1.75rem; }
-    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-    .filter {
-      padding: 0.5rem 1.1rem; border-radius: 999px;
-      background: var(--white); border: 1.5px solid var(--sky-deep);
-      font-weight: 500; font-size: 0.95rem; cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .filter:hover { border-color: var(--sea); }
-    .filter[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: var(--white); }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
-    .tile {
-      position: relative; padding: 0; border: 0; background: var(--sky-deep);
-      border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
-      aspect-ratio: 4 / 3;
-    }
-    .tile[hidden] { display: none; }
-    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-    .tile:hover img { transform: scale(1.04); }
-    .more { text-align: center; margin-top: 2rem; }
-
-    /* Amenities */
-    .amenities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
-    .amenity {
-      display: grid; grid-template-columns: 2.75rem 1fr; gap: 1.1rem;
-      padding: 1.5rem 0; border-top: 1px solid var(--line);
-    }
-    .amenity .ico {
-      width: 2.75rem; height: 2.75rem; border-radius: 50%;
-      background: var(--sky); color: var(--sea);
-      display: grid; place-items: center;
-    }
-    .amenity h3 { font-size: 1.15rem; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
-    .amenity p { color: var(--stone); font-size: 1rem; }
-
-    /* Location */
-    .location { background: var(--white); padding-top: 1rem; }
-    .location-grid {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 4rem; align-items: start;
-    }
-    .distances li {
-      display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
-      padding: 1rem 0; border-top: 1px solid var(--line);
-    }
-    .distances li:last-child { border-bottom: 1px solid var(--line); }
-    .distances .km { font-family: var(--display); font-weight: 600; color: var(--sea); font-size: 1.1rem; }
-    .distances span span { display: block; color: var(--stone); font-size: 0.98rem; }
-    .find-us {
-      background: var(--sky); border-radius: 20px; padding: 2.25rem;
-      position: sticky; top: 6rem;
-    }
-    .find-us .icon { width: 2rem; height: 2rem; color: var(--sea); margin-bottom: 1rem; }
-    .find-us h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
-    .find-us address { font-style: normal; color: var(--stone); margin-bottom: 1.5rem; }
-
-    /* Booking */
-    .book { padding-top: 1rem; }
-    .book-panel {
-      background: var(--sea); color: var(--white);
-      border-radius: 28px; padding: 4rem 3rem;
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 3rem; align-items: center;
-      position: relative; overflow: hidden;
-    }
-    .book-panel h2 { color: var(--white); font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1rem; }
-    .book-panel p { color: rgba(255,255,255,0.88); font-size: 1.125rem; max-width: 32rem; }
-    .book-side { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
-    .btn-gorse { background: var(--gorse); color: var(--ink); }
-    .btn-gorse:hover { background: #f7d058; }
-    .book-note { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
-
-    /* Footer */
-    footer { background: var(--sky); padding: 3.5rem 0 2rem; }
-    .footer-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem;
-      padding-bottom: 2.5rem;
-    }
-    .footer-grid p { color: var(--stone); max-width: 20rem; margin-top: 0.9rem; font-size: 1rem; }
-    .footer-grid h4 { font-family: var(--display); font-size: 1rem; margin-bottom: 0.8rem; }
-    .footer-grid li { margin-bottom: 0.45rem; color: var(--stone); font-size: 1rem; }
-    .footer-grid a:hover { color: var(--sea); }
-    .footer-bottom {
-      border-top: 1px solid var(--sky-deep); padding-top: 1.5rem;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
-      color: var(--stone); font-size: 0.92rem;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(10, 30, 40, 0.94);
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: 1.5rem;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 100%; }
-    .lightbox img { max-height: 78vh; max-width: min(92vw, 1100px); width: auto; border-radius: 10px; }
-    .lightbox figcaption { color: #fff; font-size: 1rem; text-align: center; }
-    .lb-btn {
-      position: absolute; background: rgba(255,255,255,0.14); border: 0; cursor: pointer;
-      width: 3rem; height: 3rem; border-radius: 50%; color: #fff;
-      display: grid; place-items: center;
-      transition: background-color 0.2s;
-    }
-    .lb-btn:hover { background: rgba(255,255,255,0.28); }
-    .lb-btn .icon { width: 1.5rem; height: 1.5rem; }
-    .lb-close { top: 1.25rem; right: 1.25rem; }
-    .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
-    .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap;
-    }
-
-    @media (max-width: 960px) {
-      section { padding: 4rem 0; }
-      .hero { padding: 2.5rem 0 5rem; }
-      .hero-grid, .about-grid, .location-grid, .book-panel { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero h1 { max-width: none; }
-      .hero-media { margin-left: 1.5rem; }
-      .sun { right: 0.5rem; }
-      .grid { grid-template-columns: repeat(3, 1fr); }
-      .amenities { grid-template-columns: 1fr; }
-      .find-us { position: static; }
-      .book-panel { padding: 3rem 2rem; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .footer-grid > :first-child { grid-column: 1 / -1; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 100%; left: 0; right: 0;
-        flex-direction: column; align-items: stretch; gap: 0;
-        background: var(--white); padding: 0.75rem 1.5rem 1.5rem;
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 16px 30px -20px rgba(16,48,63,0.4);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a:not(.btn) { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
-      .nav-links .btn { margin-top: 1rem; }
-    }
-
-    @media (max-width: 600px) {
-      .wrap { width: min(1140px, 100% - 2rem); }
-      .hero-actions .btn { width: 100%; }
-      .hero-media { margin-left: 0; }
-      .hero-inset { left: -0.5rem; width: 42%; }
-      .hero-main { border-radius: 22px 22px 22px 80px; }
-      .sun { width: 6rem; height: 6rem; top: -1rem; }
-      .sun strong { font-size: 1.9rem; }
-      .sun span { font-size: 0.72rem; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
-      .distances li { grid-template-columns: 4.5rem 1fr; }
-      .book-panel { padding: 2.5rem 1.5rem; border-radius: 22px; }
-      .book-side .btn { width: 100%; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .lb-prev { left: 0.5rem; } .lb-next { right: 0.5rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -381,6 +53,8 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
     </defs>
   </svg>
 
@@ -395,7 +69,7 @@
       </button>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#about">About</a>
-        <a href="#cottages">Photos</a>
+        <a href="#cottages">Our cottages</a>
         <a href="#amenities">What’s included</a>
         <a href="#location">Around Bude</a>
         <a href="#book" class="btn btn-primary">Book now</a>
@@ -411,7 +85,7 @@
           <p class="hero-lead">Comfortable 4-star holiday homes in mature gardens with views over rolling Cornish countryside. A quiet base for beaches, coast path walks and exploring the north coast.</p>
           <div class="hero-actions">
             <a href="#book" class="btn btn-primary btn-large">Check availability</a>
-            <a href="#cottages" class="btn btn-ghost btn-large">See inside the cottages</a>
+            <a href="#cottages" class="btn btn-ghost btn-large">See our cottages</a>
           </div>
           <ul class="hero-facts">
             <li><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>Free private parking</li>
@@ -450,50 +124,58 @@
       </div>
     </section>
 
-    <section id="cottages" class="gallery">
+    <section id="cottages" class="cottages">
       <div class="wrap">
         <div class="section-head">
-          <h2>Take a look around</h2>
-          <p>Light, comfortable rooms with everything you need for a relaxed stay. Select a photo to see it larger.</p>
+          <h2>Our three cottages</h2>
+          <p>Each cottage has its own kitchen, lounge, bathroom and parking space. Choose the one that suits your group.</p>
         </div>
-        <div class="filters" role="group" aria-label="Filter photos">
-          <button class="filter" data-filter="all" aria-pressed="true">Highlights</button>
-          <button class="filter" data-filter="living" aria-pressed="false">Living areas</button>
-          <button class="filter" data-filter="kitchen" aria-pressed="false">Kitchens</button>
-          <button class="filter" data-filter="bedroom" aria-pressed="false">Bedrooms</button>
-          <button class="filter" data-filter="bathroom" aria-pressed="false">Bathrooms</button>
-          <button class="filter" data-filter="outside" aria-pressed="false">Outside</button>
-        </div>
-        <div class="grid" id="grid">
-          <button class="tile" data-cat="outside"><img src="images/107125260.jpg" width="1024" height="765" loading="lazy" alt="Cottage exterior in sunshine" /></button>
-          <button class="tile" data-cat="living"><img src="images/444636651.jpg" width="1024" height="768" loading="lazy" alt="Living area with grey sofa, TV and dining table" /></button>
-          <button class="tile" data-cat="kitchen"><img src="images/444636898.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with sage-green units and washing machine" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636924.jpg" width="1024" height="768" loading="lazy" alt="Double bedroom with white wooden bed and garden view" /></button>
-          <button class="tile" data-cat="living"><img src="images/444636880.jpg" width="1024" height="768" loading="lazy" alt="Lounge with leather sofas, TV and garden doors" /></button>
-          <button class="tile" data-cat="bathroom"><img src="images/444636823.jpg" width="1024" height="768" loading="lazy" alt="Shower room with heated towel rail" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636689.jpg" width="1024" height="768" loading="lazy" alt="Double bedroom with dark wood bed" /></button>
-          <button class="tile" data-cat="outside"><img src="images/152346364.jpg" width="576" height="768" loading="lazy" alt="Garden lawn with a picnic bench and red roses" /></button>
-
-          <button class="tile" data-cat="living"><img src="images/444636745.jpg" width="1024" height="768" loading="lazy" alt="Open-plan lounge and dining area with countryside views" /></button>
-          <button class="tile" data-cat="living"><img src="images/444636872.jpg" width="1024" height="768" loading="lazy" alt="Dining table and lounge with tartan curtains" /></button>
-          <button class="tile" data-cat="living"><img src="images/444636778.jpg" width="1024" height="768" loading="lazy" alt="Dining area and leather sofas opening to the garden" /></button>
-          <button class="tile" data-cat="kitchen"><img src="images/444636645.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with gas hob, fridge and arched doorway" /></button>
-          <button class="tile" data-cat="kitchen"><img src="images/444636752.jpg" width="1024" height="768" loading="lazy" alt="Kitchen with wooden worktops and back door" /></button>
-          <button class="tile" data-cat="kitchen"><img src="images/638293010.jpg" width="576" height="768" loading="lazy" alt="Kitchen and dining space with washing machine" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444633960.jpg" width="1024" height="768" loading="lazy" alt="Twin bedroom with mustard curtains and donkey artwork" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636779.jpg" width="1024" height="768" loading="lazy" alt="Twin beds with patterned bedding" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636704.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with cream metal bed frames" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636895.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with metal-framed beds and floral bedding" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636905.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with blue-striped bedding" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/444636934.jpg" width="1024" height="768" loading="lazy" alt="Bedroom with seaside artwork and a lighthouse lamp" /></button>
-          <button class="tile" data-cat="bedroom"><img src="images/638292320.jpg" width="576" height="768" loading="lazy" alt="Double bedroom with hare artwork" /></button>
-          <button class="tile" data-cat="bathroom"><img src="images/444636729.jpg" width="1024" height="768" loading="lazy" alt="Shower room with corner shower cubicle" /></button>
-          <button class="tile" data-cat="bathroom"><img src="images/812055800.jpg" width="576" height="768" loading="lazy" alt="Bathroom with walk-in shower" /></button>
-          <button class="tile" data-cat="outside"><img src="images/107098570.jpg" width="1024" height="576" loading="lazy" alt="The cottages set in open Cornish countryside" /></button>
-          <button class="tile" data-cat="outside"><img src="images/865448604.jpg" width="576" height="768" loading="lazy" alt="Entrance sign for Howard Farm Cottages" /></button>
-        </div>
-        <div class="more">
-          <button class="btn btn-ghost" id="showAll">Show all 25 photos</button>
+        <div class="cottage-cards">
+          <article class="cottage-card">
+            <a class="photo" href="owl-cottage.html" tabindex="-1" aria-hidden="true">
+              <img src="images/444636745.jpg" width="1024" height="768" loading="lazy" alt="" />
+              <span class="number">No. 1</span>
+            </a>
+            <div class="body">
+              <h3>Owl Cottage</h3>
+              <ul class="facts">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Sleeps 4</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>2 bedrooms</li>
+              </ul>
+              <p>1 double bed, 2 single beds.</p>
+              <a class="btn btn-ghost" href="owl-cottage.html">See Owl Cottage</a>
+            </div>
+          </article>
+          <article class="cottage-card">
+            <a class="photo" href="squirrels-cottage.html" tabindex="-1" aria-hidden="true">
+              <img src="images/444636934.jpg" width="1024" height="768" loading="lazy" alt="" />
+              <span class="number">No. 2</span>
+            </a>
+            <div class="body">
+              <h3>Squirrels Cottage</h3>
+              <ul class="facts">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Sleeps 4</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>2 bedrooms</li>
+              </ul>
+              <p>1 double bed, 2 single beds.</p>
+              <a class="btn btn-ghost" href="squirrels-cottage.html">See Squirrels Cottage</a>
+            </div>
+          </article>
+          <article class="cottage-card">
+            <a class="photo" href="finches-cottage.html" tabindex="-1" aria-hidden="true">
+              <img src="images/444636880.jpg" width="1024" height="768" loading="lazy" alt="" />
+              <span class="number">No. 3</span>
+            </a>
+            <div class="body">
+              <h3>Finches Cottage</h3>
+              <ul class="facts">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Sleeps 5</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>2 bedrooms</li>
+              </ul>
+              <p>2 double beds, 1 single bed.</p>
+              <a class="btn btn-ghost" href="finches-cottage.html">See Finches Cottage</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -593,7 +275,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="#about">About the cottages</a></li>
-            <li><a href="#cottages">Photos</a></li>
+            <li><a href="#cottages">Our cottages</a></li>
             <li><a href="#amenities">What’s included</a></li>
             <li><a href="#location">Around Bude</a></li>
           </ul>
@@ -614,102 +296,6 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-    <figure>
-      <img id="lbImg" src="" alt="" />
-      <figcaption id="lbCap"></figcaption>
-    </figure>
-  </div>
-
-  <script>
-    (function () {
-      var toggle = document.getElementById('menuToggle');
-      var links = document.getElementById('navLinks');
-      toggle.addEventListener('click', function () {
-        var open = links.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      });
-      links.addEventListener('click', function (e) {
-        if (e.target.closest('a')) {
-          links.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      /* Gallery filtering */
-      var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
-      var filters = document.querySelectorAll('.filter');
-      var showAllBtn = document.getElementById('showAll');
-      var HIGHLIGHTS = 8;
-      var current = 'all';
-      var expanded = false;
-
-      function apply() {
-        var shown = 0;
-        tiles.forEach(function (t) {
-          var match = current === 'all' || t.dataset.cat === current;
-          var visible = match && (current !== 'all' || expanded || shown < HIGHLIGHTS);
-          t.hidden = !visible;
-          if (visible) shown++;
-        });
-        showAllBtn.parentNode.hidden = !(current === 'all' && !expanded);
-      }
-      filters.forEach(function (f) {
-        f.addEventListener('click', function () {
-          current = f.dataset.filter;
-          filters.forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
-          apply();
-        });
-      });
-      showAllBtn.addEventListener('click', function () { expanded = true; apply(); });
-      apply();
-
-      /* Lightbox */
-      var lb = document.getElementById('lightbox');
-      var lbImg = document.getElementById('lbImg');
-      var lbCap = document.getElementById('lbCap');
-      var list = [];
-      var idx = 0;
-      var lastFocus = null;
-
-      function show(i) {
-        idx = (i + list.length) % list.length;
-        var img = list[idx].querySelector('img');
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        lbCap.textContent = img.alt;
-      }
-      function openLb(tile) {
-        list = tiles.filter(function (t) { return !t.hidden; });
-        lastFocus = document.activeElement;
-        show(list.indexOf(tile));
-        lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        document.getElementById('lbClose').focus();
-      }
-      function closeLb() {
-        lb.classList.remove('open');
-        document.body.style.overflow = '';
-        if (lastFocus) lastFocus.focus();
-      }
-      tiles.forEach(function (t) { t.addEventListener('click', function () { openLb(t); }); });
-      document.getElementById('lbClose').addEventListener('click', closeLb);
-      document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
-      document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-      document.addEventListener('keydown', function (e) {
-        if (!lb.classList.contains('open')) return;
-        if (e.key === 'Escape') closeLb();
-        if (e.key === 'ArrowLeft') show(idx - 1);
-        if (e.key === 'ArrowRight') show(idx + 1);
-      });
-    })();
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>
