@@ -202,7 +202,7 @@ section { padding: 5.5rem 0; }
   gap: 4rem; align-items: start;
 }
 .distances li {
-  display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem;
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem;
   padding: 1rem 0; border-top: 1px solid var(--line);
 }
 .distances li:last-child { border-bottom: 1px solid var(--line); }
@@ -400,4 +400,86 @@ footer { background: var(--sky); padding: 3.5rem 0 2rem; }
 @media (max-width: 600px) {
   .cottage-hero img.lead { border-radius: 22px 22px 22px 70px; }
   .cottage-hero .hero-actions .btn { width: 100%; }
+}
+
+/* ---------- Book direct ---------- */
+.book .section-head { margin-bottom: 2.25rem; }
+.book-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 1.5rem; align-items: start; }
+.direct-card { background: var(--white); border: 1.5px solid var(--line); border-radius: 24px; padding: 2.25rem; }
+.direct-card h3, .booking-card h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+.direct-card > p { color: var(--stone); margin-bottom: 1.25rem; max-width: 36rem; }
+.contact-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 1.1rem; border-radius: 999px;
+  background: var(--sky); font-weight: 600; word-break: break-word;
+  transition: background-color 0.2s;
+}
+.contact-link:hover { background: var(--sky-deep); }
+.contact-link .icon { color: var(--sea); }
+.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--ink); width: 100%;
+  padding: 0.7rem 0.85rem; border: 1.5px solid var(--line);
+  border-radius: 12px; background: var(--white);
+}
+.field textarea { resize: vertical; min-height: 5.5rem; }
+.enquiry .btn { justify-self: start; }
+.form-note { grid-column: 1 / -1; color: var(--stone); font-size: 0.92rem; }
+.booking-card {
+  background: var(--sea); color: var(--white); border-radius: 24px; padding: 2.25rem;
+  display: flex; flex-direction: column; gap: 1rem; align-items: flex-start;
+}
+.booking-card h3 { color: var(--white); margin-bottom: 0; }
+.booking-card p { color: rgba(255,255,255,0.9); }
+
+/* ---------- Reviews ---------- */
+.reviews { background: var(--sky); }
+.reviews-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; align-items: center; }
+.score { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.score-badge {
+  width: 9rem; height: 9rem; border-radius: 50%; background: var(--gorse);
+  display: grid; place-content: center; text-align: center;
+  box-shadow: 0 0 0 8px rgba(242, 194, 48, 0.3);
+}
+.score-badge strong { font-family: var(--display); font-size: 3rem; line-height: 1; font-weight: 700; }
+.score-badge span { font-weight: 600; font-size: 0.95rem; }
+.score p { color: var(--stone); }
+.reviews h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1.25rem; }
+.praise li { padding: 1.1rem 0; border-top: 1px solid var(--sky-deep); }
+.praise li:last-child { border-bottom: 1px solid var(--sky-deep); }
+.praise strong { display: block; font-family: var(--display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.praise span { color: var(--stone); }
+
+/* ---------- Location extras and things to do ---------- */
+.distance-note { color: var(--stone); font-size: 0.92rem; margin: 1rem 0 1.25rem; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+.place { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.place h3 { font-size: 1.25rem; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+.place .meta { display: block; color: var(--sea); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+.place p { color: var(--stone); }
+.places-note { margin-top: 1.5rem; color: var(--stone); max-width: 40rem; }
+.bude-sec, .days-sec { background: var(--sky); }
+.bude-sec .place, .days-sec .place { border-top-color: var(--sky-deep); }
+
+@media (max-width: 960px) {
+  .book-grid, .reviews-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .places { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .direct-card, .booking-card { padding: 1.5rem; border-radius: 20px; }
+  .enquiry { grid-template-columns: 1fr; }
+  .enquiry .btn, .booking-card .btn { width: 100%; justify-self: stretch; }
+  .contact-link { width: 100%; }
+}
+
+/* spacing fixes */
+.reviews + .book, .days-sec + .book { padding-top: 5.5rem; }
+main > .cottage-hero:first-child { padding-top: 3.5rem; }
+@media (max-width: 960px) {
+  .reviews + .book, .days-sec + .book { padding-top: 4rem; }
+  main > .cottage-hero:first-child { padding-top: 2rem; }
 }

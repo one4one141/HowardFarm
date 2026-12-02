@@ -6,9 +6,50 @@
   <title>Finches Cottage | Howard Farm Holiday Cottages, Bude, Cornwall</title>
   <meta name="description" content="Finches Cottage (No. 3) at Howard Farm Holiday Cottages near Bude, Cornwall. 2 bedrooms, sleeps 5." />
   <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://one4one141.github.io/HowardFarm/finches-cottage.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:site_name" content="Howard Farm Holiday Cottages" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://one4one141.github.io/HowardFarm/finches-cottage.html" />
+  <meta property="og:title" content="Finches Cottage | Howard Farm Holiday Cottages, Bude, Cornwall" />
+  <meta property="og:description" content="Finches Cottage (No. 3) at Howard Farm Holiday Cottages near Bude, Cornwall. 2 bedrooms, sleeps 5." />
+  <meta property="og:image" content="https://one4one141.github.io/HowardFarm/images/107125260.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Accommodation",
+    "name": "Finches Cottage",
+    "url": "https://one4one141.github.io/HowardFarm/finches-cottage.html",
+    "numberOfBedrooms": 2,
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "maxValue": 5
+    },
+    "bed": [
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 2,
+        "typeOfBed": "Double bed"
+      },
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 1,
+        "typeOfBed": "Single bed"
+      }
+    ],
+    "containedInPlace": {
+      "@type": "LodgingBusiness",
+      "name": "Howard Farm Holiday Cottages",
+      "telephone": "+44 7989 319184",
+      "email": "howardfarm18@gmail.com"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -32,6 +73,8 @@
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
       <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     </defs>
   </svg>
 
@@ -48,7 +91,7 @@
         <a href="index.html#about">About</a>
         <a href="index.html#cottages">Our cottages</a>
         <a href="index.html#amenities">What’s included</a>
-        <a href="index.html#location">Around Bude</a>
+        <a href="things-to-do.html">Things to do</a>
         <a href="#book" class="btn btn-primary">Book now</a>
       </nav>
     </div>
@@ -142,13 +185,33 @@
 
     <section id="book" class="book">
       <div class="wrap">
-        <div class="book-panel">
-          <div>
-            <h2>Book Finches Cottage</h2>
-            <p>Pick your dates and book securely through Booking.com, where you can see live availability and prices. Travelling with a dog? Ask when you book, as dogs are welcome at selected cottages.</p>
+        <div class="section-head">
+          <h2>Book Finches Cottage</h2>
+          <p>Book direct with Marilyn, or choose Booking.com to see live availability and prices.</p>
+        </div>
+        <div class="book-grid">
+          <div class="direct-card">
+            <h3>Book direct</h3>
+            <p>Call or email Marilyn, or send an enquiry about Finches Cottage. Travelling with a dog? Ask when you book.</p>
+            <div class="contact-list">
+              <a class="contact-link" href="tel:+447989319184"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>07989 319184</a>
+              <a class="contact-link" href="mailto:howardfarm18@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>howardfarm18@gmail.com</a>
+            </div>
+            <form class="enquiry" id="enquiry">
+              <div class="field full"><label for="enq-cottage">Cottage</label><select id="enq-cottage" name="cottage"><option>Not sure yet</option><option>Owl Cottage (No. 1)</option><option>Squirrels Cottage (No. 2)</option><option selected>Finches Cottage (No. 3)</option></select></div>
+              <div class="field"><label for="enq-arrival">Arrival</label><input id="enq-arrival" name="arrival" type="date" required /></div>
+              <div class="field"><label for="enq-departure">Departure</label><input id="enq-departure" name="departure" type="date" required /></div>
+              <div class="field"><label for="enq-guests">Guests</label><input id="enq-guests" name="guests" type="number" min="1" max="5" value="2" required /></div>
+              <div class="field"><label for="enq-name">Your name</label><input id="enq-name" name="name" type="text" autocomplete="name" required /></div>
+              <div class="field full"><label for="enq-message">Message (optional)</label><textarea id="enq-message" name="message" rows="3"></textarea></div>
+              <button class="btn btn-primary" type="submit">Send enquiry</button>
+              <p class="form-note" id="enquiryNote" role="status">This opens your email app with your enquiry ready to send to howardfarm18@gmail.com.</p>
+            </form>
           </div>
-          <div class="book-side">
-            <a class="btn btn-gorse btn-large" href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">Check availability on Booking.com</a>
+          <div class="booking-card">
+            <h3>Book on Booking.com</h3>
+            <p>Pick your dates and book securely, with live availability and prices.</p>
+            <a class="btn btn-gorse btn-large" href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">Check availability</a>
             <span class="book-note">Opens in a new tab</span>
           </div>
         </div>
@@ -215,7 +278,9 @@
           <h4>Book and visit</h4>
           <ul>
             <li><a href="https://www.booking.com/hotel/gb/howard-farm-holiday-cottages.en-gb.html" target="_blank" rel="noopener">Booking.com</a></li>
-            <li><a href="index.html#location">Around Bude</a></li>
+            <li><a href="things-to-do.html">Things to do in Bude</a></li>
+            <li><a href="tel:+447989319184">07989 319184</a></li>
+            <li><a href="mailto:howardfarm18@gmail.com">howardfarm18@gmail.com</a></li>
             <li>Howard Lane, Bude EX23 9TF</li>
           </ul>
         </div>
