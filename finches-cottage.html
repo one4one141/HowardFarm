@@ -75,6 +75,8 @@
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pound" viewBox="0 0 24 24"><path d="M18 7c0-5.333-8-5.333-8 0"/><path d="M10 7v14"/><path d="M6 21h12"/><path d="M6 13h10"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
     </defs>
   </svg>
 
@@ -109,6 +111,7 @@
           <div class="stat-row">
             <div class="stat"><strong>5</strong><span>guests</span></div>
             <div class="stat"><strong>2</strong><span>bedrooms</span></div>
+            <div class="stat"><strong>£120</strong><span>from, per night</span></div>
           </div>
           <div class="hero-actions">
             <a href="#book" class="btn btn-primary btn-large">Check availability</a>
@@ -166,6 +169,32 @@
       </div>
     </section>
 
+    <section class="sleeping stay">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Prices and stay details</h2>
+          <p>Finches Cottage costs from £120 a night, and prices change through the year.</p>
+        </div>
+        <div class="sleep-grid">
+          <div class="sleep-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-pound"/></svg>
+            <h3>From £120 a night</h3>
+            <p>Call or email Marilyn for the price of your dates, or see prices on Booking.com.</p>
+          </div>
+          <div class="sleep-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <h3>Check in and out</h3>
+            <p>Check in after 3pm on the day you arrive. Check out before 10am on the day you leave.</p>
+          </div>
+          <div class="sleep-card">
+            <svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>
+            <h3>Pets</h3>
+            <p>Finches Cottage is not pet friendly. Owl Cottage and Squirrels Cottage welcome dogs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="amenities">
       <div class="wrap">
         <div class="section-head">
@@ -189,6 +218,11 @@
           <h2>Book Finches Cottage</h2>
           <p>Book direct with Marilyn, or choose Booking.com to see live availability and prices.</p>
         </div>
+        <ul class="stay-facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pound"/></svg>From £120 a night</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Check in after 3pm</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Check out before 10am</li>
+        </ul>
         <div class="book-grid">
           <div class="direct-card">
             <h3>Book direct</h3>
@@ -237,6 +271,7 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Pet friendly</li>
               </ul>
               <p>1 double bed, 2 single beds.</p>
+              <p class="price">From £120 a night</p>
               <a class="btn btn-ghost" href="owl-cottage.html">See Owl Cottage</a>
             </div>
           </article>
@@ -253,6 +288,7 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg>Pet friendly</li>
               </ul>
               <p>1 double bed, 2 single beds.</p>
+              <p class="price">From £120 a night</p>
               <a class="btn btn-ghost" href="squirrels-cottage.html">See Squirrels Cottage</a>
             </div>
           </article>

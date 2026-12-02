@@ -483,3 +483,15 @@ main > .cottage-hero:first-child { padding-top: 3.5rem; }
   .reviews + .book, .days-sec + .book { padding-top: 4rem; }
   main > .cottage-hero:first-child { padding-top: 2rem; }
 }
+
+/* ---------- Prices and stay details ---------- */
+.cottage-card p.price { color: var(--sea); font-weight: 600; margin-top: -0.45rem; }
+.stay-facts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+.stay-facts li {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--sky); padding: 0.55rem 1rem; border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem;
+}
+.stay-facts .icon { color: var(--sea); }
+.sleep-grid { max-width: 60rem; }
+.stay .section-head { margin-bottom: 2rem; }
