@@ -503,3 +503,7 @@ main > .cottage-hero:first-child { padding-top: 3.5rem; }
 .book-policy { color: var(--stone); margin: -0.75rem 0 2rem; max-width: 42rem; }
 .book-policy a { color: var(--sea); font-weight: 600; text-decoration: underline; }
 @media (max-width: 960px) { .rules-sec + .book { padding-top: 4rem; } }
+
+/* ---------- Footer credit ---------- */
+.footer-bottom a { color: var(--sea); font-weight: 600; }
+.footer-bottom a:hover { text-decoration: underline; }
