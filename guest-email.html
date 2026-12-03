@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Guest Confirmation Email | Howard Farm</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a form panel on the left, the email as guests will see it on the right. Stacks on phones. */
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --well: #eaf5f8;
+    --ink: #10303f;
+    --muted: #52666f;
+    --line: #dbe7ec;
+    --sea: #0b6b78;
+    --sea-dark: #08515b;
+    --gorse: #f2c230;
+    --ok-bg: #e3f4ea;
+    --ok-ink: #1d5e38;
+    --warn-bg: #fff4d6;
+    --warn-ink: #7a5600;
+    --err-bg: #fde8e6;
+    --err-ink: #8f2418;
+    --field: #ffffff;
+    --display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --body: 'Figtree', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1e26; --surface: #132a34; --well: #0f232c; --ink: #e8f3f6; --muted: #9db6bf; --line: #24414d;
+      --sea: #1c8d9d; --sea-dark: #2aa3b4; --ok-bg: #153a27; --ok-ink: #9fdcb7; --warn-bg: #3d3010; --warn-ink: #f2d98a;
+      --err-bg: #44201c; --err-ink: #f4b7ae; --field: #0f232c; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1e26; --surface: #132a34; --well: #0f232c; --ink: #e8f3f6; --muted: #9db6bf; --line: #24414d;
+    --sea: #1c8d9d; --sea-dark: #2aa3b4; --ok-bg: #153a27; --ok-ink: #9fdcb7; --warn-bg: #3d3010; --warn-ink: #f2d98a;
+    --err-bg: #44201c; --err-ink: #f4b7ae; --field: #0f232c; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--body); font-size: 16px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px 48px;
+  }
+  .wrap { max-width: 1180px; margin-inline: auto; }
+  h1, h2 { font-family: var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+  :focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; border-radius: 6px; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+    position: sticky; top: 16px; display: grid; gap: 14px;
+  }
+  .panel h2 { font-size: 1.15rem; margin: 0; }
+  .note { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field label { font-weight: 600; font-size: 0.92rem; }
+  .field input, .field select, .field textarea {
+    font: inherit; color: var(--ink); background: var(--field); width: 100%;
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px;
+  }
+  .field textarea { resize: vertical; min-height: 84px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .field input[type="date"] { min-width: 0; padding-inline: 8px; font-size: 0.95rem; }
+  .link-btn {
+    font: inherit; background: none; border: 0; color: var(--sea); font-weight: 600; cursor: pointer;
+    text-decoration: underline; padding: 0; justify-self: start;
+  }
+  .row-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .checks { display: grid; gap: 8px; }
+  .chip { border-radius: 12px; padding: 9px 12px; font-size: 0.92rem; }
+  .chip.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .chip.err { background: var(--err-bg); color: var(--err-ink); }
+
+  .stage { display: grid; gap: 14px; min-width: 0; }
+  .bar {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px;
+    display: grid; gap: 12px;
+  }
+  .subject { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .subject b { font-size: 0.85rem; color: var(--muted); font-weight: 600; display: block; }
+  .subject span { font-weight: 600; overflow-wrap: anywhere; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    font: inherit; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 10px 20px;
+    border: 2px solid var(--sea); background: transparent; color: var(--sea);
+  }
+  .btn:hover:not(:disabled) { background: var(--sea); color: #fff; }
+  .btn.primary { background: var(--sea); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--sea-dark); border-color: var(--sea-dark); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .status { font-weight: 600; color: var(--ok-ink); min-height: 1.4em; }
+  .status.bad { color: var(--err-ink); }
+
+  .well { background: var(--well); border: 1px solid var(--line); border-radius: 18px; padding: 14px; overflow-x: auto; }
+  #preview { min-width: 0; }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .well { padding: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Booking confirmation email</h1>
+  <p class="lede">Fill in your guest’s booking and the email updates as you type. Check it, press Copy email, then paste it into a new message in Gmail. Example details are filled in to show how it looks.</p>
+
+  <div class="app">
+    <form class="panel" id="form" autocomplete="off">
+      <h2>Booking details</h2>
+      <div class="field"><label for="f-name">Guest name</label><input id="f-name" type="text" value="Sarah Thompson"></div>
+      <div class="field"><label for="f-cottage">Cottage</label>
+        <select id="f-cottage">
+          <option value="owl">Owl Cottage (No. 1)</option>
+          <option value="squirrels">Squirrels Cottage (No. 2)</option>
+          <option value="finches">Finches Cottage (No. 3)</option>
+        </select>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="f-arrive">Arrival</label><input id="f-arrive" type="date" value="2027-07-10"></div>
+        <div class="field"><label for="f-leave">Departure</label><input id="f-leave" type="date" value="2027-07-17"></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="f-guests">Guests</label><input id="f-guests" type="number" min="1" max="5" value="4"></div>
+        <div class="field"><label for="f-dogs">Dogs</label>
+          <select id="f-dogs"><option value="0">None</option><option value="1">1 dog</option><option value="2">2 dogs</option><option value="3">3 dogs</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="f-price">Total price</label><input id="f-price" type="text" value="£840" placeholder="£840"></div>
+      <div class="field"><label for="f-pay">Payment note (optional)</label><input id="f-pay" type="text" value="" placeholder="e.g. Balance due 30 days before arrival"></div>
+      <div class="field"><label for="f-arrival">Arrival notes (optional)</label>
+        <textarea id="f-arrival" placeholder="Key collection, WiFi name and password, bin day, nearest shop…">Your keys will be in the key safe by the door. We will send you the code before you arrive.</textarea></div>
+      <div class="field"><label for="f-note">Personal note (optional)</label>
+        <textarea id="f-note" placeholder="Anything to add to the top of the email"></textarea></div>
+      <div class="row-btns">
+        <button type="button" class="link-btn" id="clear">Clear the example</button>
+        <button type="button" class="link-btn" id="example">Load the example</button>
+      </div>
+      <div class="checks" id="checks" aria-live="polite"></div>
+    </form>
+
+    <div class="stage">
+      <div class="bar">
+        <div class="subject">
+          <div><b>Subject line</b><span id="subject"></span></div>
+          <button type="button" class="btn" id="copy-subject">Copy subject</button>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn primary" id="copy-email">Copy email</button>
+          <button type="button" class="btn" id="copy-text">Copy plain text</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="note">Send a test to yourself first. Plain text suits Booking.com messages and texts.</p>
+      </div>
+      <div class="well"><div id="preview"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SITE = /^https?:/.test(location.protocol)
+    ? location.href.replace(/[^\/]*$/, '')
+    : 'https://one4one141.github.io/HowardFarm/';
+  var PHONE = '07989 319184', PHONE_TEL = '+447989319184', EMAIL = 'howardfarm18@gmail.com';
+  var MAPS = 'https://www.google.com/maps/search/?api=1&query=Howard+Farm+Cottages+Howard+Lane+Bude+EX23+9TF';
+  var COT = {
+    owl:       { name: 'Owl Cottage',       no: 1, sleeps: 4, pets: true,  img: '444636778', page: 'owl-cottage.html',
+                 beds: '1 double bed and 2 single beds' },
+    squirrels: { name: 'Squirrels Cottage', no: 2, sleeps: 4, pets: true,  img: '444636880', page: 'squirrels-cottage.html',
+                 beds: '1 double bed and 2 single beds' },
+    finches:   { name: 'Finches Cottage',   no: 3, sleeps: 5, pets: false, img: '444636651', page: 'finches-cottage.html',
+                 beds: 'a double bed and a single bed in one bedroom, and a double bed in the other' }
+  };
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var nl = function (s) { return esc(s).replace(/\n/g, '<br>'); };
+  var parse = function (v) { if (!v) return null; var a = v.split('-').map(Number); var d = new Date(a[0], a[1] - 1, a[2]); return isNaN(d) ? null : d; };
+  var longDate = function (d) { return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+  var shortDate = function (d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+
+  function read() {
+    var key = $('f-cottage').value;
+    var price = $('f-price').value.trim();
+    if (/^\d/.test(price)) price = '£' + price;
+    var arrive = parse($('f-arrive').value), leave = parse($('f-leave').value);
+    return {
+      name: $('f-name').value.trim(),
+      c: COT[key], key: key,
+      arrive: arrive, leave: leave,
+      nights: arrive && leave ? Math.round((leave - arrive) / 86400000) : 0,
+      guests: parseInt($('f-guests').value, 10) || 0,
+      dogs: parseInt($('f-dogs').value, 10) || 0,
+      price: price, pay: $('f-pay').value.trim(),
+      arrival: $('f-arrival').value.trim(), note: $('f-note').value.trim()
+    };
+  }
+  function checks(s) {
+    var errs = [], warns = [];
+    if (s.name === 'Sarah Thompson') errs.push('These are still the example details. Replace them with your guest’s booking.');
+    else if (!s.name) errs.push('Add the guest’s name.');
+    if (!s.arrive || !s.leave) errs.push('Add the arrival and departure dates.');
+    else if (s.nights < 1) errs.push('The departure date must be after the arrival date.');
+    if (s.guests < 1) errs.push('Add the number of guests.');
+    if (s.guests > s.c.sleeps) errs.push(s.c.name + ' sleeps ' + s.c.sleeps + ', but you have ' + s.guests + ' guests.');
+    if (s.dogs > 0 && !s.c.pets) errs.push(s.c.name + ' is not pet friendly. Change the dogs to None.');
+    if (!s.price) warns.push('No total price yet, so the price line is left out.');
+    if (!s.arrival) warns.push('No arrival notes. Add key collection details and the WiFi password if you can.');
+    return { errs: errs, warns: warns };
+  }
+
+  /* ---------- email (inline styles only, so it survives Gmail and Outlook) ---------- */
+  var INK = '#10303f', STONE = '#52666f', SEA = '#0b6b78', SKY = '#eaf5f8', SKY2 = '#d4eaf0', GORSE = '#f2c230';
+  var HF = "font-family:'Bricolage Grotesque','Trebuchet MS',Helvetica,Arial,sans-serif;";
+  var BF = "font-family:Figtree,'Segoe UI',Helvetica,Arial,sans-serif;";
+  var h2 = function (t) { return '<h2 style="margin:0 0 12px;' + HF + 'font-size:22px;line-height:1.25;font-weight:700;color:' + INK + ';">' + t + '</h2>'; };
+  var p = function (t, x) { return '<p style="margin:0 0 12px;' + BF + 'font-size:16px;line-height:1.6;color:' + STONE + ';' + (x || '') + '">' + t + '</p>'; };
+  var strong = function (t) { return '<strong style="color:' + INK + ';">' + t + '</strong>'; };
+  var link = function (href, t) { return '<a href="' + href + '" style="color:' + SEA + ';font-weight:600;">' + t + '</a>'; };
+  var ul = function (items) {
+    return '<ul style="margin:0 0 12px;padding:0 0 0 20px;' + BF + 'font-size:16px;line-height:1.6;color:' + STONE + ';">' +
+      items.map(function (i) { return '<li style="margin:0 0 6px;">' + i + '</li>'; }).join('') + '</ul>';
+  };
+  var btn = function (href, label) {
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px;"><tr><td bgcolor="' + SEA + '" style="border-radius:999px;">' +
+      '<a href="' + href + '" style="display:inline-block;padding:13px 26px;' + BF + 'font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">' + label + '</a></td></tr></table>';
+  };
+  var sec = function (body, bg) { return '<tr><td style="padding:30px 32px;' + (bg ? 'background:' + bg + ';' : '') + '">' + body + '</td></tr>'; };
+  var kv = function (k, v, first) {
+    var b = first ? '' : 'border-top:1px solid ' + SKY2 + ';';
+    return '<tr><td style="padding:10px 0;' + b + BF + 'font-size:14px;color:' + STONE + ';width:130px;vertical-align:top;">' + k + '</td>' +
+      '<td style="padding:10px 0;' + b + BF + 'font-size:16px;color:' + INK + ';font-weight:600;vertical-align:top;">' + v + '</td></tr>';
+  };
+  var box = function (label, big, small) {
+    return '<td width="50%" valign="top" style="background:' + SKY + ';border-radius:14px;padding:18px;">' +
+      '<div style="' + BF + 'font-size:14px;color:' + STONE + ';">' + label + '</div>' +
+      '<div style="' + HF + 'font-size:26px;line-height:1.2;font-weight:700;color:' + SEA + ';padding:4px 0;">' + big + '</div>' +
+      '<div style="' + BF + 'font-size:14px;line-height:1.4;color:' + INK + ';">' + small + '</div></td>';
+  };
+
+  function buildEmail(forCopy) {
+    var s = read(), c = s.c;
+    var first = esc((s.name || 'there').split(' ')[0]);
+    var img = SITE + 'images/' + c.img + '.jpg';
+    var nights = s.nights > 0 ? s.nights + (s.nights === 1 ? ' night' : ' nights') : '';
+    var arrive = s.arrive ? longDate(s.arrive) : 'your arrival date';
+    var leave = s.leave ? longDate(s.leave) : 'your departure date';
+    var h = '';
+
+    h += '<tr><td style="background:' + SEA + ';padding:22px 32px;">' +
+      '<div style="' + HF + 'font-size:24px;font-weight:700;color:#ffffff;letter-spacing:-0.3px;">Howard Farm Cottages</div>' +
+      '<div style="' + BF + 'font-size:14px;color:#cfe7ec;padding-top:2px;">Self-catering cottages near Bude, North Cornwall</div></td></tr>';
+
+    h += '<tr><td style="font-size:0;line-height:0;"><img src="' + img + '" width="600" alt="' + esc(c.name) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>';
+
+    var intro = '<span style="display:inline-block;background:' + GORSE + ';color:' + INK + ';' + BF + 'font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px;">Booking confirmation</span>' +
+      '<h1 style="margin:16px 0 14px;' + HF + 'font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.5px;color:' + INK + ';">You’re booked into ' + esc(c.name) + '</h1>' +
+      p('Hello ' + first + ',') +
+      p('Thank you for booking ' + esc(c.name) + ' at Howard Farm. We look forward to welcoming you' + (s.arrive ? ' on ' + strong(shortDate(s.arrive)) : '') + '. Here is everything you need to know before you arrive.');
+    if (s.note) intro += p(nl(s.note), 'color:' + INK + ';');
+    h += sec(intro);
+
+    var rows = kv('Cottage', esc(c.name) + ' (No. ' + c.no + ')', true) +
+      kv('Sleeps', c.sleeps + ' guests in 2 bedrooms: ' + c.beds) +
+      kv('Arrival', arrive + '<br><span style="font-weight:400;color:' + STONE + ';">After 3pm</span>') +
+      kv('Departure', leave + '<br><span style="font-weight:400;color:' + STONE + ';">Before 10am</span>') +
+      (nights ? kv('Length of stay', nights) : '') +
+      kv('Guests', s.guests || '') +
+      (s.dogs > 0 && c.pets ? kv('Dogs', s.dogs + (s.dogs === 1 ? ' dog' : ' dogs') + '<br><span style="font-weight:400;color:' + STONE + ';">Extra charge from £10 per night, depending on your stay</span>') : '') +
+      (s.price ? kv('Total price', esc(s.price) + (s.pay ? '<br><span style="font-weight:400;color:' + STONE + ';">' + esc(s.pay) + '</span>' : '')) : '');
+    h += '<tr><td style="padding:0 32px 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + SKY + ';border-radius:16px;"><tr><td style="padding:10px 22px;">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table></td></tr></table></td></tr>';
+
+    h += sec(h2('Check in and check out') +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;"><tr>' +
+      box('Check in', 'After 3pm', 'on ' + (s.arrive ? esc(longDate(s.arrive)) : 'the day you arrive')) +
+      '<td width="12" style="font-size:0;">&nbsp;</td>' +
+      box('Check out', 'Before 10am', 'on ' + (s.leave ? esc(longDate(s.leave)) : 'the day you leave')) +
+      '</tr></table>' +
+      p('If you know roughly what time you will arrive, please let us know.'));
+
+    if (s.arrival) h += sec(h2('Arrival information') + p(nl(s.arrival), 'color:' + INK + ';'), SKY);
+
+    h += sec(h2('Finding us') +
+      p('Howard Farm Cottage, Howard Lane, Bude, Cornwall EX23 9TF') +
+      p('There is free private parking by the cottages. Bude centre is about 1 mile away.') +
+      btn(MAPS, 'Get directions'));
+
+    h += sec(h2('What’s in your cottage') + ul([
+      'Fully equipped kitchen with oven, hob, microwave, fridge, kettle, toaster and washing machine',
+      'Lounge with a flat-screen TV',
+      'Your own bathroom with shower',
+      'Free WiFi and free parking',
+      'Garden, outdoor seating and a barbecue'
+    ]) + p(strong('Bedding is provided.') + ' Towels are available on request and may be charged. Let us know if you would like some.'), SKY);
+
+    var petBlock;
+    if (c.pets && s.dogs > 0) petBlock = p('Thank you for letting us know about your ' + (s.dogs === 1 ? 'dog' : 'dogs') + '. Dogs are welcome at ' + esc(c.name) + ' for an extra charge from £10 per night. The exact charge depends on the length of your stay.');
+    else if (c.pets) petBlock = p('Bringing a dog? ' + esc(c.name) + ' is pet friendly. Please tell us at least one week before you arrive. The extra charge is from £10 per night, depending on your stay.');
+    else petBlock = p(esc(c.name) + ' is not pet friendly.');
+    h += sec(h2('Pets') + petBlock);
+
+    h += sec(h2('House rules') + ul([
+      'Smoking is not allowed.',
+      'Parties and events are not allowed. We do not accommodate hen, stag or similar parties.',
+      'Cancellations and refunds can only be accepted at least 30 days before your stay.'
+    ]), SKY);
+
+    h += sec(h2('Around Bude') +
+      p('Sandymouth Beach is about a mile from the cottages, and Bude’s Summerleaze Beach and sea pool are a short drive away. Widemouth Bay is about 3 miles south of Bude, and Tintagel is about 19 miles along the coast.') +
+      btn(SITE + 'things-to-do.html', 'Things to do near Bude'));
+
+    h += sec(h2('Any questions?') +
+      p('Call Marilyn on ' + link('tel:' + PHONE_TEL, PHONE) + ' or email ' + link('mailto:' + EMAIL, EMAIL) + '.') +
+      p('We look forward to seeing you.', 'color:' + INK + ';') +
+      p(strong('Marilyn and John') + '<br>Howard Farm Holiday Cottages', 'margin:0;'));
+
+    h += '<tr><td style="background:' + SKY + ';padding:18px 32px;' + BF + 'font-size:13px;line-height:1.5;color:' + STONE + ';">Howard Farm Holiday Cottages, Howard Lane, Bude, Cornwall EX23 9TF</td></tr>';
+
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + SKY + ';"><tr><td align="center" style="padding:24px 12px;">' +
+      '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;">' + h + '</table></td></tr></table>';
+  }
+
+  function buildText() {
+    var s = read(), c = s.c;
+    var L = [];
+    L.push('Hello ' + (s.name || 'there').split(' ')[0] + ',', '');
+    L.push('Thank you for booking ' + c.name + ' at Howard Farm. We look forward to welcoming you' + (s.arrive ? ' on ' + shortDate(s.arrive) : '') + '.', '');
+    if (s.note) L.push(s.note, '');
+    L.push('YOUR BOOKING');
+    L.push('Cottage: ' + c.name + ' (No. ' + c.no + ')');
+    L.push('Sleeps: ' + c.sleeps + ' guests in 2 bedrooms: ' + c.beds);
+    if (s.arrive) L.push('Arrival: ' + longDate(s.arrive) + ', after 3pm');
+    if (s.leave) L.push('Departure: ' + longDate(s.leave) + ', before 10am');
+    if (s.nights > 0) L.push('Length of stay: ' + s.nights + (s.nights === 1 ? ' night' : ' nights'));
+    L.push('Guests: ' + s.guests);
+    if (s.dogs > 0 && c.pets) L.push('Dogs: ' + s.dogs + ' (extra charge from £10 per night, depending on your stay)');
+    if (s.price) L.push('Total price: ' + s.price + (s.pay ? ' (' + s.pay + ')' : ''));
+    L.push('', 'CHECK IN AND CHECK OUT', 'Check in is after 3pm and check out is before 10am.', 'If you know roughly what time you will arrive, please let us know.');
+    if (s.arrival) L.push('', 'ARRIVAL INFORMATION', s.arrival);
+    L.push('', 'FINDING US', 'Howard Farm Cottage, Howard Lane, Bude, Cornwall EX23 9TF', 'Free private parking is by the cottages. Bude centre is about 1 mile away.', 'Directions: ' + MAPS);
+    L.push('', 'IN YOUR COTTAGE', '- Fully equipped kitchen with oven, hob, microwave, fridge, kettle, toaster and washing machine', '- Lounge with a flat-screen TV', '- Your own bathroom with shower', '- Free WiFi and free parking', '- Garden, outdoor seating and a barbecue',
+      'Bedding is provided. Towels are available on request and may be charged.');
+    L.push('', 'PETS');
+    if (c.pets) L.push('Dogs are welcome at ' + c.name + ' for an extra charge from £10 per night, depending on your stay. Please tell us at least one week before you arrive.');
+    else L.push(c.name + ' is not pet friendly.');
+    L.push('', 'HOUSE RULES', '- Smoking is not allowed.', '- Parties and events are not allowed. We do not accommodate hen, stag or similar parties.', '- Cancellations and refunds can only be accepted at least 30 days before your stay.');
+    L.push('', 'AROUND BUDE', 'Things to do: ' + SITE + 'things-to-do.html');
+    L.push('', 'Any questions? Call Marilyn on ' + PHONE + ' or email ' + EMAIL + '.', '', 'We look forward to seeing you.', 'Marilyn and John', 'Howard Farm Holiday Cottages');
+    return L.join('\n');
+  }
+
+  function subject() {
+    var s = read();
+    if (!s.arrive || !s.leave) return 'Your stay at Howard Farm: ' + s.c.name;
+    return 'Your stay at Howard Farm: ' + s.c.name + ', ' + shortDate(s.arrive) + ' to ' + shortDate(s.leave) + ' ' + s.leave.getFullYear();
+  }
+
+  /* ---------- screen ---------- */
+  function render() {
+    var s = read(), r = checks(s);
+    $('f-guests').max = s.c.sleeps;
+    $('preview').innerHTML = buildEmail(false);
+    $('subject').textContent = subject();
+    var out = '';
+    r.errs.forEach(function (m) { out += '<div class="chip err">' + esc(m) + '</div>'; });
+    r.warns.forEach(function (m) { out += '<div class="chip warn">' + esc(m) + '</div>'; });
+    if (!r.errs.length && !r.warns.length) out = '<div class="chip ok">Everything is filled in. Check the preview, then copy.</div>';
+    else if (!r.errs.length) out += '<div class="chip ok">Ready to copy once you have checked the notes above.</div>';
+    $('checks').innerHTML = out;
+    ['copy-email', 'copy-text', 'copy-subject'].forEach(function (id) { $(id).disabled = r.errs.length > 0; });
+  }
+
+  var timer;
+  function say(msg, bad) {
+    var el = $('status'); el.textContent = msg; el.className = 'status' + (bad ? ' bad' : '');
+    clearTimeout(timer); timer = setTimeout(function () { el.textContent = ''; }, 5000);
+  }
+  function selectCopy(node) {
+    var range = document.createRange(); range.selectNodeContents(node);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges(); return ok;
+  }
+  function copyEmail() {
+    var html = buildEmail(true), text = buildText();
+    var viaApi = (navigator.clipboard && window.ClipboardItem)
+      ? navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' }) })])
+      : Promise.reject();
+    viaApi.then(function () { say('Email copied. Paste it into a new Gmail message.'); }, function () {
+      /* fallback: copy the preview itself, with the photo pointing at the public web address */
+      var box = $('preview'), imgEl = box.querySelector('img'), keep = imgEl.getAttribute('src');
+      imgEl.setAttribute('src', SITE + 'images/' + read().c.img + '.jpg');
+      var ok = selectCopy(box); imgEl.setAttribute('src', keep);
+      ok ? say('Email copied. Paste it into a new Gmail message.') : say('Copy was blocked here. Select the email and press Ctrl+C.', true);
+    });
+  }
+  function copyPlain(text, what) {
+    var done = function () { say(what + ' copied.'); };
+    var fail = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); ok ? done() : say('Copy was blocked here. Select the text and press Ctrl+C.', true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
+  }
+
+  $('form').addEventListener('input', render);
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('copy-email').addEventListener('click', copyEmail);
+  $('copy-text').addEventListener('click', function () { copyPlain(buildText(), 'Plain text'); });
+  $('copy-subject').addEventListener('click', function () { copyPlain(subject(), 'Subject'); });
+  var EXAMPLE = { 'f-name': 'Sarah Thompson', 'f-cottage': 'owl', 'f-arrive': '2027-07-10', 'f-leave': '2027-07-17', 'f-guests': '4', 'f-dogs': '0',
+    'f-price': '£840', 'f-pay': '', 'f-arrival': 'Your keys will be in the key safe by the door. We will send you the code before you arrive.', 'f-note': '' };
+  $('example').addEventListener('click', function () { for (var k in EXAMPLE) $(k).value = EXAMPLE[k]; render(); });
+  $('clear').addEventListener('click', function () {
+    ['f-name', 'f-arrive', 'f-leave', 'f-price', 'f-pay', 'f-arrival', 'f-note'].forEach(function (id) { $(id).value = ''; });
+    $('f-guests').value = '2'; $('f-dogs').value = '0'; render(); $('f-name').focus();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
