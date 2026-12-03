@@ -495,3 +495,11 @@ main > .cottage-hero:first-child { padding-top: 3.5rem; }
 .stay-facts .icon { color: var(--sea); }
 .sleep-grid { max-width: 60rem; }
 .stay .section-head { margin-bottom: 2rem; }
+
+/* ---------- House rules ---------- */
+.rules-sec { background: var(--sky); }
+.rules-sec .place { border-top-color: var(--sky-deep); }
+.rules-sec + .book { padding-top: 5.5rem; }
+.book-policy { color: var(--stone); margin: -0.75rem 0 2rem; max-width: 42rem; }
+.book-policy a { color: var(--sea); font-weight: 600; text-decoration: underline; }
+@media (max-width: 960px) { .rules-sec + .book { padding-top: 4rem; } }
